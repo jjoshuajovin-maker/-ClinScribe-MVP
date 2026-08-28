@@ -1,0 +1,71 @@
+[
+  {
+    "id": "rec_1787944482770",
+    "patientName": "John Doe",
+    "date": "2026-08-28",
+    "transcript": "Doctor: Good morning. How are you feeling?\nPatient: Not very good, doctor. I've had a sore throat and runny nose since Tuesday. Also, my body aches a bit.\nDoctor: Let me examine your throat. Yes, it looks quite red. Temperature is 99.8. I'll prescribe Ibuprofen 400mg three times daily for body aches, and Azithromycin 250mg once daily for 5 days. Try to rest and drink plenty of fluids. We should get a rapid strep test done today.",
+    "soap": {
+      "subjective": {
+        "symptoms": [
+          {
+            "entity": "Sore throat since Tuesday",
+            "confidence_score": 0.95
+          },
+          {
+            "entity": "Runny nose since Tuesday",
+            "confidence_score": 0.94
+          },
+          {
+            "entity": "Body aches",
+            "confidence_score": 0.92
+          }
+        ]
+      },
+      "objective": {
+        "vitals": [
+          {
+            "entity": "Erythematous pharynx (throat redness)",
+            "confidence_score": 0.89
+          },
+          {
+            "entity": "Temperature 99.8 F",
+            "confidence_score": 0.98
+          }
+        ]
+      },
+      "assessment": {
+        "diagnosis": [
+          {
+            "entity": "Pharyngitis",
+            "confidence_score": 0.82
+          },
+          {
+            "entity": "Upper Respiratory Infection",
+            "confidence_score": 0.78
+          }
+        ]
+      },
+      "plan": {
+        "medicines": [
+          {
+            "name": "Azithromycin",
+            "dosage": "250mg once daily for 5 days",
+            "confidence_score": 0.95
+          },
+          {
+            "name": "Ibuprofen",
+            "dosage": "400mg 3 times daily as needed",
+            "confidence_score": 0.58
+          }
+        ],
+        "tests": [
+          {
+            "name": "Rapid Strep Test",
+            "confidence_score": 0.91
+          }
+        ]
+      }
+    },
+    "approved": true
+  }
+]
