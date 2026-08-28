@@ -38,6 +38,8 @@ interface SOAPNote {
 }
 
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 export default function App() {
   const [patientName, setPatientName] = useState('John Doe');
   const [transcript, setTranscript] = useState('');
@@ -55,7 +57,7 @@ export default function App() {
     setSoap(null);
     setIsApproved(false);
     try {
-      const response = await fetch('http://localhost:5000/api/process-audio', {
+      const response = await fetch(`${API_BASE_URL}/api/process-audio`, {
         method: 'POST'
       });
       const data = await response.json();
@@ -76,7 +78,7 @@ export default function App() {
     setIsGenerating(true);
     setIsApproved(false);
     try {
-      const response = await fetch('http://localhost:5000/api/generate-soap', {
+      const response = await fetch(`${API_BASE_URL}/api/generate-soap`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ transcript })
@@ -224,7 +226,7 @@ export default function App() {
   const handleSaveApprovedSoap = async () => {
     if (!soap || !isApproved) return;
     try {
-      const response = await fetch('http://localhost:5000/api/save-record', {
+      const response = await fetch(`${API_BASE_URL}/api/save-record`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ patientName, transcript, soap })
